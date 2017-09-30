@@ -16,7 +16,7 @@ So what you have here is a simple library to launch your netlists and get all yo
 ## Installation instructions
 
 There are two main dependences, with an optional third:
-* ngspice shared library
+* ngspice shared library (latest version 27 tested)
 * numpy
 * matplotlib (optional for the examples)
 
