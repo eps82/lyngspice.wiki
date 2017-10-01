@@ -17,7 +17,7 @@ So what you have here is a simple library to launch your netlists and get all yo
 
 No installation is needed for lyngspice. Add it locally to your project or place it somewhere in your Python path.
 
-There are two main dependences, with an optional third:
+There are two main dependencies, with an optional third:
 * ngspice shared library (latest version 27 tested)
 * numpy
 * matplotlib (optional for the examples)
@@ -90,7 +90,7 @@ or alternatively
 v7 = data.dc2['V(7)']
 ```
 
-This is possible because analysis dictionaries are actually a derived class to simplify a little bit the notation. Note that it is not possible to do the same with data vector themselves as ngspice names them with characters that are reserved in Python ('#', '(', etc). I thought of creating some alternative notation but some equivalence should be established, so I decided to keep it simple for now.
+This is possible because analysis dictionaries are actually a derived class to simplify a little bit the notation. Note that it is not possible to do the same with data vectors themselves as ngspice names them with characters that are reserved in Python ('#', '(', etc). I thought of creating some alternative notation but some equivalence should be established, so I decided to keep it simple for now.
 
 run() and get_data() return a tuple with the data and the units matching the data, which in turn are also tuples with names and units. For example, following the example above,
 
