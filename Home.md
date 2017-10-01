@@ -1,4 +1,4 @@
-# lyngspice - Another Python wrapper for ngspice
+# lyngspice - Another Python3 wrapper for ngspice
 
 ## Contents
 1. [Motivation: Why another ngspice library??](#motivation-why-another-ngspice-library)
