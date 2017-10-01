@@ -204,7 +204,15 @@ The circuit can be run simply with
 data,_ = ng.run(netlist_non_inverting_lowpass(r2=R2, r1=R1, c2=C2))
 ```
 
-What the Python example does is repeat the simulation 250 times for different values of R1, R2 and C2 introducing small variations around their average values using a gaussian distribution. All transfer functions are then combined in a single plot:
+What the Python example does is repeat the simulation 250 times for different values of R1, R2 and C2 introducing small variations around their average values using a gaussian distribution. Note that we print the progress of the simulations every 10 runs, but we also reload the library to prevent memory leaks:
+
+```python
+if not n%10:
+    print('%f%%' % (100*n/Nmc))
+    ng.reset()
+```
+
+All transfer functions are then combined in a single plot:
 
 ![](https://i.imgur.com/BI2bGRb.png)
 
@@ -212,4 +220,4 @@ At low frequencies the AC gain converges quickly to the gain in DC, to the point
 
 ![](https://i.imgur.com/Qu9Aav7.png)
 
-This kind of analysis is very common in actual designs where components are subjects to tolerances that can affect the performance of the circuit as a whole significantly, so introducing these variations in the simulation we get an estimation of the <i>yield</i>, or how likely it will be for our circuit to meet the specifications. Although the number of samples in our example is relatively low, we can say confidently most of our simulations are within 6±0.5dB, and nearly 100% of them within 6±1dB.
+This kind of analysis is very common in actual designs where components are subject to tolerances that can affect the performance of the circuit as a whole significantly, so introducing these variations in the simulation we get an estimation of the <i>yield</i>, or how likely it will be for our circuit to meet the specifications. Although the number of samples in our example is relatively low, we can say confidently most of our simulations are within 6±0.5dB, and nearly 100% of them within 6±1dB.
