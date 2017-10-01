@@ -46,7 +46,7 @@ ng = NgSpice()
 data, units = ng.run('example_simple.cir')
 ```
 
-"data" is a kind of dictionary, which is why we can list all the available analyses with
+"data" is a kind of dictionary, which is why we can list all the available analyses with:
 
 ```python
 print("Analyses: " + str(list(data.keys())))
@@ -76,7 +76,7 @@ for vector_name, vector_data in data.op1.items():
     print("%s=%e %s" % (vector_name, vector_data, str(units.op1[vector_name])))
 ```
 
-data.op1 is a dictionary containing all data, so we check all the labels to find the string <b>#branch</b> that will tell us it is a current, and then print it. Here we actually only have one current and we know its name so we could simply do something like
+data.op1 is a dictionary containing all data, so we check all the labels to find the string <b>#branch</b> that will tell us it is a current, and then print it. Here we actually only have one current and we know its name so we could simply do something like:
 
 ```python
 ig = data.op1['vg#branch']
@@ -113,7 +113,7 @@ and then add it to your NgSpice instance with:
 ng.add_external_source('vask', ask_generator)
 ```
 
-declaring your generator in your netlist with
+declaring your generator in your netlist with:
 
 ```
 vask node1 node2 external
@@ -123,7 +123,7 @@ In [example_external_sources.py](https://github.com/eps82/lyngspice/blob/master/
 
 ![](https://upload.wikimedia.org/wikipedia/commons/4/41/R2r-ladder.png)
 
-So we define a function that creates a function that returns the n-th bit of a quantized cosine distributed between 0 and (2**N)-1.
+Thus we define a function that creates a function that returns the n-th bit of a quantized cosine distributed between 0 and (2**N)-1.
 
 ```python
 # Returns a function bit_generator(t) that generates a square wave [0, V0]
@@ -137,7 +137,7 @@ def generate_bit_generator(N, n, freq, V0):
   return bit_generator
 ```
 
-Then we generate the netlist of a resistor ladder of four steps for our digital-to-analog converter with
+Then we generate the netlist of a resistor ladder of four steps for our digital-to-analog converter with:
 
 ```python
 netlist = ['R-2R network with external sources']
@@ -202,7 +202,7 @@ def netlist_non_inverting_lowpass(r2, r1, c2):
       ]
 ```
 
-The circuit can be run simply with
+The circuit can be run simply with:
 
 ```python
 data,_ = ng.run(netlist_non_inverting_lowpass(r2=R2, r1=R1, c2=C2))
@@ -224,4 +224,4 @@ At low frequencies the AC gain converges quickly to the gain in DC, to the point
 
 ![](https://i.imgur.com/Qu9Aav7.png)
 
-This kind of analysis is very common in actual designs where components are subject to tolerances that can affect the performance of the circuit as a whole significantly, so introducing these variations in the simulation we get an estimation of the <i>yield</i>, or how likely it will be for our circuit to meet the specifications. Although the number of samples in our example is relatively low, we can say confidently most of our simulations are within 6±0.5dB, and nearly 100% of them within 6±1dB.
+This kind of analysis is very common in actual designs where components are subject to tolerances that can affect the performance of the circuit as a whole significantly, so by introducing these variations in the simulation we get an estimation of the <i>yield</i>, or how likely it will be for our circuit to meet the specification. Although the number of samples in our example is relatively low, we could say confidently most of our simulations are within 6±0.5dB, and nearly 100% of them within 6±1dB.
