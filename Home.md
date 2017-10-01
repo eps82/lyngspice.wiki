@@ -21,7 +21,7 @@ So what you have here is a simple library to launch your netlists and get all yo
 
 ## Installation instructions
 
-No installation is needed for lyngspice itself. Add [lyngspice.py](https://github.com/eps82/lyngspice/blob/master/lyngspice.py) to your project locally or place it somewhere in your Python path. That's all.
+No installation is needed for lyngspice itself. Add [lyngspice.py](https://github.com/eps82/lyngspice/blob/master/lyngspice/lyngspice.py) to your project locally or place it somewhere in your Python path. That's all.
 
 There are two main dependencies, with an optional third:
 * ngspice shared library (latest version 27 tested)
@@ -38,7 +38,7 @@ make
 sudo make install
 ```
 
-The default installation for Linux will do. For Windows, by default it will look for the DLL in C:\Program Files\Spice\bin_dll\ or C:\Program Files\Spice64\bin_dll\. If you don't want to leave it there, just edit the _LIB_PATHS variable inside [lyngspice.py](https://github.com/eps82/lyngspice/blob/master/lyngspice.py)
+The default installation for Linux will do. For Windows, by default it will look for the DLL in C:\Program Files\Spice\bin_dll\ or C:\Program Files\Spice64\bin_dll\. If you don't want to leave it there, just edit the _LIB_PATHS variable inside [lyngspice.py](https://github.com/eps82/lyngspice/blob/master/lyngspice/lyngspice.py)
 
 FreeBSD should work too, but for some reason I get core dumps. I'll update this when/if I find out why.
 
