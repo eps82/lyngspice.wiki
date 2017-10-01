@@ -15,6 +15,8 @@ So what you have here is a simple library to launch your netlists and get all yo
 
 ## Installation instructions
 
+No installation is needed for lyngspice. Add it locally to your project or place it somewhere in your Python path.
+
 There are two main dependences, with an optional third:
 * ngspice shared library (latest version 27 tested)
 * numpy
