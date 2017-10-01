@@ -1,8 +1,8 @@
 # Basic DC analysis
 
-[<b>example_simple.py</b>](https://github.com/eps82/lyngspice/blob/master/example_simple.py)
+[<b>example_simple.py</b>](https://github.com/eps82/lyngspice/blob/master/examples/example_simple.py)
 
-The first example uses a very simple test circuit, a voltage divider with two resistors, described in [example_simple.cir](https://github.com/eps82/lyngspice/blob/master/example_simple.cir):
+The first example uses a very simple test circuit, a voltage divider with two resistors, described in [example_simple.cir](https://github.com/eps82/lyngspice/blob/master/examples/example_simple.cir):
 
 ```
 Very basic example
@@ -96,7 +96,7 @@ Constants can be real or imaginary (complex) numbers so with try/except we first
 
 # External sources
 
-[<b>example_external_sources.py</b>](https://github.com/eps82/lyngspice/blob/master/example_external_sources.py)
+[<b>example_external_sources.py</b>](https://github.com/eps82/lyngspice/blob/master/examples/example_external_sources.py)
 
 ngspice's shared library allows the use of voltage and current sources defined <i>outside</i> ngspice as functions. For example, if you generated a sequence of bits b[n] you wanted to transmit as an ASK modulation of 10kbps with a carrier frequency of 1MHz, you could write something like:
 
@@ -119,7 +119,7 @@ declaring your generator in your netlist with:
 vask node1 node2 external
 ```
 
-In [example_external_sources.py](https://github.com/eps82/lyngspice/blob/master/example_external_sources.py) we have a function to generate <i>functions</i> depending on certain parameters. In particular we want to generate a digitized cosine function using 4-bit quantization with a [R-2R ladder](https://en.wikipedia.org/wiki/Resistor_ladder#R.E2.80.932R_resistor_ladder_network_.28digital_to_analog_conversion.29):
+In [example_external_sources.py](https://github.com/eps82/lyngspice/blob/master/examples/example_external_sources.py) we have a function to generate <i>functions</i> depending on certain parameters. In particular we want to generate a digitized cosine function using 4-bit quantization with a [R-2R ladder](https://en.wikipedia.org/wiki/Resistor_ladder#R.E2.80.932R_resistor_ladder_network_.28digital_to_analog_conversion.29):
 
 ![](https://upload.wikimedia.org/wikipedia/commons/4/41/R2r-ladder.png)
 
@@ -181,9 +181,9 @@ The transient simulation then calculates a few periods and we use matplotlib to 
 
 # Monte Carlo AC analysis
 
-[<b>example_montecarlo.py</b>](https://github.com/eps82/lyngspice/blob/master/example_montecarlo.py)
+[<b>example_montecarlo.py</b>](https://github.com/eps82/lyngspice/blob/master/examples/example_montecarlo.py)
 
-This example does an AC sweep (small signal frequency analysis) of a [non-inverting amplifier using an operational amplifier](https://en.wikipedia.org/wiki/Operational_amplifier_applications#Non-inverting_amplifier). A capacitor is placed in parallel with R2 to introduce a pole in the transfer function, reducing its bandwidth. The opamp model is a simple [subcircuit](https://github.com/eps82/lyngspice/blob/master/opamp_model.cir) with a voltage-controlled voltage source and some input/output resistances
+This example does an AC sweep (small signal frequency analysis) of a [non-inverting amplifier using an operational amplifier](https://en.wikipedia.org/wiki/Operational_amplifier_applications#Non-inverting_amplifier). A capacitor is placed in parallel with R2 to introduce a pole in the transfer function, reducing its bandwidth. The opamp model is a simple [subcircuit](https://github.com/eps82/lyngspice/blob/master/examples/opamp_model.cir) with a voltage-controlled voltage source and some input/output resistances
 
 Instead of using fixed values for R1, R2 and C2, we create a function that returns a netlist function of those parameters:
 
