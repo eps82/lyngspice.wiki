@@ -1,5 +1,11 @@
 # lyngspice - Another Python wrapper for ngspice
 
+## Contents
+1. [Motivation: Why another ngspice library??](#motivation-why-another-ngspice-library)
+2. [Installation instructions](#installation-instructions)
+3. [Using lyngspice](#using-lyngspice)
+4. [Examples](#examples)
+
 ## Motivation: Why another ngspice library??
 Yes, there are certainly plenty of them already. However I ended up writing my own because none of the ones I found met all my criteria:
 
@@ -110,6 +116,6 @@ In addition, there are some methods to send raw commands with ng.command(), run 
 
 For now I've included three examples, two of which require matplotlib to run:
 
-* example_simple.py: simulate a single circuit (example_simple.cir) in DC and print some outputs
-* example_external_sources.py: Use of user-defined voltage/current sources as Python functions f(t) for transient analysis and example of parametric netlists
-* example_montecarlo.py: AC analysis with random variations to do statistical characterization, and periodical reset() to eliminate memory leaks when running hundreds of simulations.
+* [example_simple.py](https://github.com/eps82/lyngspice/wiki/Examples#basic-dc-analysis): simulate a single circuit (example_simple.cir) in DC and print some outputs
+* [example_external_sources.py](https://github.com/eps82/lyngspice/wiki/Examples#external-sources): Use of user-defined voltage/current sources as Python functions f(t) for transient analysis and example of parametric netlists
+* [example_montecarlo.py](https://github.com/eps82/lyngspice/wiki/Examples#monte-carlo-ac-analysis): AC analysis with random variations to do statistical characterization, and periodical reset() to eliminate memory leaks when running hundreds of simulations.
