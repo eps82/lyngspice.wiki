@@ -119,7 +119,11 @@ declaring your generator in your netlist with
 vask node1 node2 external
 ```
 
-In example_external_sources.py we have a function to generate <i>functions</i> depending on certain parameters. In particular we want to generate a digitized cosine function using 4-bit quantization, so we need a different generator for each of the 4 bits:
+In [example_external_sources.py](https://github.com/eps82/lyngspice/blob/master/example_external_sources.py) we have a function to generate <i>functions</i> depending on certain parameters. In particular we want to generate a digitized cosine function using 4-bit quantization with a [R-2R ladder](https://en.wikipedia.org/wiki/Resistor_ladder#R.E2.80.932R_resistor_ladder_network_.28digital_to_analog_conversion.29):
+
+![](https://upload.wikimedia.org/wikipedia/commons/4/41/R2r-ladder.png)
+
+For a waveform quantized with 4 bits we need 4 generators, one per bit:
 
 ```python
 # Returns a function bit_generator(t) that generates a square wave [0, V0]
