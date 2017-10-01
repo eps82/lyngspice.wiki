@@ -76,13 +76,6 @@ netlist = [
 ]
 data,_ = ng.run(netlist) # 'units' is really optional
 ```
-
-Raw ngspice commands can be sent with ng.command(), and when instantiating NgSpice one can pass a file descriptor as its only argument, so ngspice's replies will be sent there. By default NgSpice dumps all outputs onto /dev/null or equivalent, so no error messages are shown either.
-
-You can still call the low level functions from the DLL using ctypes, with the DLL handler in ng._shared
-
-In addition, there are some methods to send raw commands with ng.command(), run it in the background as a separate thread with bg_run(), assign a background callback function with set_thread_callback() or get the data after a background with get_data().
-
 All data is accessible as dictionaries and using exactly the same nomenclature as ngspice (so check their user manual for details!). For example if you run two DC sweeps with .DC and you need the voltage in node 7 from the second analysis, you can retrieve the corresponding array as:
 
 ```python
@@ -96,6 +89,20 @@ v7 = data.dc2['V(7)']
 ```
 
 This is possible because analysis dictionaries are actually a derived class to simplify a little bit the notation. Note that it is not possible to do the same with data vector themselves as ngspice names them with characters that are reserved in Python ('#', '(', etc). I thought of creating some alternative notation but some equivalence should be established, so I decided to keep it simple for now.
+
+run() and get_data() return a tuple with the data and the units matching the data, which in turn are also tuples with names and units. For example, following the example above,
+
+```python
+u_v7 = units.dc2['V(7)'] # u_v7 = ('V', 'voltage')
+```
+
+would return a tuple with the type of vector (a voltage) and the units (volts, or 'V'). In general these are not required, as usually we know in advance the kind of data we expect. Might be interesting to derive a numpy.array class where the types are also manipulated (so that volt/Ohm=ampere), but I didn't find the added effort justified in the short term.
+
+Raw ngspice commands can be sent with ng.command(), and when instantiating NgSpice one can pass a file descriptor as its only argument, so ngspice's replies will be sent there. By default NgSpice dumps all outputs onto /dev/null or equivalent, so no error messages are shown either.
+
+You can still call the low level functions from the DLL using ctypes, with the DLL handler in ng._shared
+
+In addition, there are some methods to send raw commands with ng.command(), run it in the background as a separate thread with bg_run(), assign a background callback function with set_thread_callback() or get the data after a background with get_data().
 
 ## Examples
 
