@@ -123,7 +123,7 @@ In [example_external_sources.py](https://github.com/eps82/lyngspice/blob/master/
 
 ![](https://upload.wikimedia.org/wikipedia/commons/4/41/R2r-ladder.png)
 
-For a waveform quantized with 4 bits we need 4 generators, one per bit:
+So we define a function that creates a function that returns the n-th bit of a quantized cosine distributed between 0 and (2**N)-1.
 
 ```python
 # Returns a function bit_generator(t) that generates a square wave [0, V0]
