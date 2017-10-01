@@ -1,8 +1,8 @@
 # Basic DC analysis
 
-<b>example_simple.py</b>
+[<b>example_simple.py</b>](https://github.com/eps82/lyngspice/blob/master/example_simple.py)
 
-The first example uses a very simple test circuit, a voltage divider with two resistors, described in "example_simple.cir":
+The first example uses a very simple test circuit, a voltage divider with two resistors, described in [example_simple.cir](https://github.com/eps82/lyngspice/blob/master/example_simple.cir):
 
 ```
 Very basic example
@@ -26,7 +26,7 @@ Artist's rendition of the netlist
        -----                         -----
         ---                           ---
 ```
-I won't go through details on ngspice syntax (which is thoroughly explained at http://ngspice.sourceforge.net/docs/ngspice-manual.pdf), but just in case you're not familiar with it I'll just explain the basics.
+I won't go through details on [ngspice syntax](http://ngspice.sourceforge.net/docs/ngspice-manual.pdf), but just in case you're not familiar with it I'll just explain the basics.
 
 The first line is generally the title, and it is ignored by the simulator. It is also possible to name the circuit somewhere else using the keyword ".title", but this should be clear enough.
 
@@ -96,7 +96,7 @@ Constants can be real or imaginary (complex) numbers so with try/except we first
 
 # External sources
 
-<b>example_external_sources.py</b>
+[<b>example_external_sources.py</b>](https://github.com/eps82/lyngspice/blob/master/example_external_sources.py)
 
 ngspice's shared library allows the use of voltage and current sources defined <i>outside</i> ngspice as functions. For example, if you generated a sequence of bits b[n] you wanted to transmit as an ASK modulation of 10kbps with a carrier frequency of 1MHz, you could write something like:
 
@@ -177,9 +177,9 @@ The transient simulation then calculates a few periods and we use matplotlib to 
 
 # Monte Carlo AC analysis
 
-<b>example_montecarlo.py</b>
+[<b>example_montecarlo.py</b>](https://github.com/eps82/lyngspice/blob/master/example_montecarlo.py)
 
-This example does an AC sweep (small signal frequency analysis) of a non-inverting amplifier using an operational amplifier (https://en.wikipedia.org/wiki/Operational_amplifier_applications#Non-inverting_amplifier). A capacitor is placed in parallel with R2 to introduce a pole in the transfer function, reducing its bandwidth.
+This example does an AC sweep (small signal frequency analysis) of a [non-inverting amplifier using an operational amplifier](https://en.wikipedia.org/wiki/Operational_amplifier_applications#Non-inverting_amplifier). A capacitor is placed in parallel with R2 to introduce a pole in the transfer function, reducing its bandwidth. The opamp model is a simple [subcircuit](https://github.com/eps82/lyngspice/blob/master/opamp_model.cir) with a voltage-controlled voltage source and some input/output resistances
 
 Instead of using fixed values for R1, R2 and C2, we create a function that returns a netlist function of those parameters:
 
