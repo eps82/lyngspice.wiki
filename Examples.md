@@ -225,3 +225,5 @@ At low frequencies the AC gain converges quickly to the gain in DC, to the point
 ![](https://i.imgur.com/Qu9Aav7.png)
 
 This kind of analysis is very common in actual designs where components are subject to tolerances that can affect the performance of the circuit as a whole significantly, so by introducing these variations in the simulation we get an estimation of the <i>yield</i>, or how likely it will be for our circuit to meet the specification. Although the number of samples in our example is relatively low, we could say confidently most of our simulations are within 6±0.5dB, and nearly 100% of them within 6±1dB.
+
+Bear in mind ngspice itself already includes functions to generate random variables and expressions, and this example could have been written with a static netlist and the right definitions. However Python gives a more complete control over each element, allowing to for example randomize the test stimulus to evaluate a given ADC/DAC with different patterns (frequencies/amplitudes, waveforms from a file...)
