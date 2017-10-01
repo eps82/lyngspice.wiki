@@ -102,7 +102,7 @@ would return a tuple with the type of vector (a voltage) and the units (volts, o
 
 Raw ngspice commands can be sent with ng.command(), and when instantiating NgSpice one can pass a file descriptor as its only argument, so ngspice's replies will be sent there. By default NgSpice dumps all outputs onto /dev/null or equivalent, so no error messages are shown either.
 
-You can still call the low level functions from the DLL using ctypes, with the DLL handler in ng._shared
+You can still call the low level functions from the DLL using ctypes, with the DLL handle in ng._shared
 
 In addition, there are some methods to send raw commands with ng.command(), run it in the background as a separate thread with bg_run(), assign a background callback function with set_thread_callback() or get the data after a background with get_data().
 
