@@ -174,3 +174,42 @@ The transient simulation then calculates a few periods and we use matplotlib to 
 ![](https://i.imgur.com/hcYIu9l.png)
 
 ![](https://i.imgur.com/PVBd1kj.png)
+
+# Monte Carlo AC analysis
+
+<b>example_montecarlo.py</b>
+
+This example does an AC sweep (small signal frequency analysis) of a non-inverting amplifier using an operational amplifier (https://en.wikipedia.org/wiki/Operational_amplifier_applications#Non-inverting_amplifier). A capacitor is placed in parallel with R2 to introduce a pole in the transfer function, reducing its bandwidth.
+
+Instead of using fixed values for R1, R2 and C2, we create a function that returns a netlist function of those parameters:
+
+```python
+def netlist_non_inverting_lowpass(r2, r1, c2):
+  return [
+      'Non-inverting amplifier with single pole',
+      '.include opamp_model.cir',
+      'vin in 0 dc 0 ac 1',
+      'r2 out 1 %e' % r2,
+      'c2 out 1 %e' % c2,
+      'r1 1 0 %e' % r1,
+      'xopamp in 1 out opamp',
+      '.ac dec 10 1k 10meg',
+      '.end'
+      ]
+```
+
+The circuit can be run simply with
+
+```python
+data,_ = ng.run(netlist_non_inverting_lowpass(r2=R2, r1=R1, c2=C2))
+```
+
+What the Python example does is repeat the simulation 250 times for different values of R1, R2 and C2 introducing small variations around their average values using a gaussian distribution. All transfer functions are then combined in a single plot:
+
+![](https://i.imgur.com/BI2bGRb.png)
+
+At low frequencies the AC gain converges quickly to the gain in DC, to the point that Gain[1kHz]≈Gain[0Hz]. So we then plot the distribution of this DC gain as a histogram:
+
+![](https://i.imgur.com/Qu9Aav7.png)
+
+This kind of analysis is very common in actual designs where components are subjects to tolerances that can affect the performance of the circuit as a whole significantly, so introducing these variations in the simulation we get an estimation of the <i>yield</i>, or how likely it will be for our circuit to meet the specifications. Although the number of samples in our example is relatively low, we can say confidently most of our simulations are within 6±0.5dB, and nearly 100% of them within 6±1dB.
