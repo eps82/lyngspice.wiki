@@ -131,7 +131,7 @@ So we define a function that creates a function that returns the n-th bit of a q
 def generate_bit_generator(N, n, freq, V0):
   def bit_generator(t):
     x = np.cos(2*np.pi*freq*t)
-    xq = np.round((x+1.0)*((2.0**N)-1.0)/2.0)   # Scale amplitude between 0 and 2**(N-1) and quantize it
+    xq = np.round((x+1.0)*((2.0**N)-1.0)/2.0)   # Scale amplitude between 0 and (2**N)-1 and quantize it
     xqn = (xq//(2**n)) % 2                      # Take the n-th bit
     return xqn * V0    
   return bit_generator
