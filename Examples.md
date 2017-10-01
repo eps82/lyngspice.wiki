@@ -130,7 +130,7 @@ def generate_bit_generator(N, n, freq, V0):
     xq = np.round((x+1.0)*((2.0**N)-1.0)/2.0)   # Scale amplitude between 0 and 2**(N-1) and quantize it
     xqn = (xq//(2**n)) % 2                      # Take the n-th bit
     return xqn * V0    
-  return bit_generato
+  return bit_generator
 ```
 
 Then we generate the netlist of a resistor ladder of four steps for our digital-to-analog converter with
