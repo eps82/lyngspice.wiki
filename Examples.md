@@ -93,3 +93,84 @@ for constant_name, value in data.const.items():
 ```
 
 Constants can be real or imaginary (complex) numbers so with try/except we first try to try print them as real, and if it's not possible we'll print them as imaginary.
+
+# External sources
+
+<b>example_external_sources.py</b>
+
+ngspice's shared library allows the use of voltage and current sources defined <i>outside</i> ngspice as functions. For example, if you generated a sequence of bits b[n] you wanted to transmit as an ASK modulation of 10kbps with a carrier frequency of 1MHz, you could write something like:
+
+```python
+import numpy as np
+def ask_generator(t):
+  # b[n] is defined somewhere
+  return b[np.floor(t*10e3)] * np.cos(2*np.pi*t*1e6)
+```
+
+and then add it to your NgSpice instance with:
+
+```python
+ng.add_external_source('vask', ask_generator)
+```
+
+declaring your generator in your netlist with
+
+```
+vask node1 node2 external
+```
+
+In example_external_sources.py we have a function to generate <i>functions</i> depending on certain parameters. In particular we want to generate a digitized cosine function using 4-bit quantization, so we need a different generator for each of the 4 bits:
+
+```python
+# Returns a function bit_generator(t) that generates a square wave [0, V0]
+# This wave is the n-th control bit in a N-bit DAC producing a cosine function at 'freq' Hz
+def generate_bit_generator(N, n, freq, V0):
+  def bit_generator(t):
+    x = np.cos(2*np.pi*freq*t)
+    xq = np.round((x+1.0)*((2.0**N)-1.0)/2.0)   # Scale amplitude between 0 and 2**(N-1) and quantize it
+    xqn = (xq//(2**n)) % 2                      # Take the n-th bit
+    return xqn * V0    
+  return bit_generato
+```
+
+Then we generate the netlist of a resistor ladder of four steps for our digital-to-analog converter with
+
+```python
+netlist = ['R-2R network with external sources']
+for n in range(N):
+  netlist.append('r%d_0 %d %d %f' % (n, n+1, n, (1+(n==0))*R))
+  netlist.append('r%d_1 a%d %d %f' % (n, n, n+1, 2*R))
+  netlist.append('va%d a%d %d dc 0 external' % (n, n, 0))
+  ng.add_external_source('va%d' % n, generate_bit_generator(N, n, 100e3, 1.0))
+  
+netlist += [
+    '.tran 10n 50u',
+    '.end'
+    ]
+```
+
+The result is a scalable DAC of N bits (N=4):
+
+```
+R-2R network with external sources
+r0_0 1 0 100.000000
+r0_1 a0 1 100.000000
+va0 a0 0 dc 0 external
+r1_0 2 1 50.000000
+r1_1 a1 2 100.000000
+va1 a1 0 dc 0 external
+r2_0 3 2 50.000000
+r2_1 a2 3 100.000000
+va2 a2 0 dc 0 external
+r3_0 4 3 50.000000
+r3_1 a3 4 100.000000
+va3 a3 0 dc 0 external
+.tran 10n 50u
+.end
+```
+
+The transient simulation then calculates a few periods and we use matplotlib to plot the output of the DAC (a quantized cosine waveform) and its input (its control bits):
+
+![](https://i.imgur.com/hcYIu9l.png)
+
+![](https://i.imgur.com/PVBd1kj.png)
