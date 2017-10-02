@@ -1,12 +1,19 @@
-# lyngspice - Another Python3 wrapper for ngspice
+# lyngspice - Another Python3 wrapper for Ngspice
 
 ## Contents
-1. [Motivation: Why another ngspice library??](#motivation-why-another-ngspice-library)
-2. [Installation instructions](#installation-instructions)
-3. [Using lyngspice](#using-lyngspice)
-4. [Examples](#examples)
+1. [What is Ngspice? And lyngspice?](#what-is-ngspice-and-lyngspice)
+2. [Motivation: Why another ngspice library??](#motivation-why-another-ngspice-library)
+3. [Installation instructions](#installation-instructions)
+4. [Using lyngspice](#using-lyngspice)
+5. [Examples](#examples)
 
-## Motivation: Why another ngspice library??
+## What is Ngspice? And lyngspice?
+
+[In the words of its authors](http://ngspice.sourceforge.net/presentation.html), <i>Ngspice is a mixed-level/mixed-signal circuit simulator. Its code is based on three open source software packages: Spice3f5, Cider1b1 and Xspice. It is the open source successor of these venerable packages.</i> In general terms, Ngspice takes a text file with the definition of an electric circuit and one or more types of analysis and it simulates its behaviour generating the solution for each analysis. Ngspice also includes some basic graphic functionality to present the data, or it can just save the results to read them from another program.
+
+Ngspice is also available as a library to launch those simulations from another program. This library is written in C++ but can be called from Python with the proper interface. Lyngspice is a <i>Python</i> library that allows to call Ngspice using purely Python code. Lyngspice is more than a wrapper in that it includes additional functions to use Ngspice more easily, arranging simulations with very few lines of code, and reading and packing the results as dictionaries of arrays, ready to use.
+
+## Motivation: Why another Ngspice library??
 Yes, there are certainly plenty of them already. However I ended up writing my own because none of the ones I found met all my criteria:
 
 * Plain netlist input (no convoluted functions to instantiate components or analyses)
