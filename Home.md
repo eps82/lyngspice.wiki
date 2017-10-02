@@ -11,7 +11,7 @@
 
 [In the words of its authors](http://ngspice.sourceforge.net/presentation.html), <i>Ngspice is a mixed-level/mixed-signal circuit simulator. Its code is based on three open source software packages: Spice3f5, Cider1b1 and Xspice. It is the open source successor of these venerable packages.</i> In general terms, Ngspice takes a text file with the definition of an electric circuit and one or more types of analysis and it simulates its behaviour generating the solution for each analysis. Ngspice also includes some basic graphic functionality to present the data, or it can just save the results to read them from another program.
 
-Ngspice is also available as a library to launch those simulations from another program. This library is written in C++ but can be called from Python with the proper interface. <b>Lyngspice</b> is a <i>Python</i> library that allows to call Ngspice using purely Python code. Lyngspice is more than a wrapper in that it includes additional functions to use Ngspice more easily, arranging simulations with very few lines of code, and reading and packing the results as dictionaries of arrays, ready to use.
+Ngspice is also available as a library to launch those simulations from another program. This library is written in C++ but can be called from Python with the proper interface. <b>Lyngspice</b> is a <i>Python</i> library that allows to call Ngspice using purely Python code. Lyngspice is slightly more than a wrapper in that it includes additional functions to use Ngspice more easily, arranging simulations with very few lines of code, and reading and packing the results as dictionaries of arrays, ready to use.
 
 ## Motivation: Why another Ngspice library??
 Yes, there are certainly plenty of them already. However I ended up writing my own because none of the ones I found met all my criteria:
@@ -24,7 +24,7 @@ Yes, there are certainly plenty of them already. However I ended up writing my o
 
 If you're interested in simulating circuits <i>from Python</i>, you probably already have a good reason to do so: you have a reasonable idea of how ngspice works, and you want to automate certain tasks. After all, if you were just looking for netlist generation you wouldn't necessarily be here; you don't need anything special to write circuits programmatically (it's just text), and if you just wanted simpler ways of entering components, functions wouldn't help that much (you should be looking for a schematic editor).
 
-So what you have here is a simple library to launch your netlists and get all your data, no middle man involved. Quick and easy.
+So what you have here is a very simple library to launch your netlists and get all your data, no middle man involved. Quick and easy.
 
 ## Installation instructions
 
