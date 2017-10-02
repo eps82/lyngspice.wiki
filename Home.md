@@ -37,7 +37,7 @@ There are two main dependencies, with an optional third:
 
 ### ngspice shared library
 
-ngspice can be obtain [here](https://sourceforge.net/projects/ngspice/files/ng-spice-rework/27/). You can get the shared library for Windows (ngspice.dll, in ngspice-27_dll_64.zip) directly from there. For the Linux version you'll have to compile it yourself, as current distributions are usually outdated. Just download the source, uncompress it, and run:
+ngspice can be obtained [here](https://sourceforge.net/projects/ngspice/files/ng-spice-rework/27/). You can get the shared library for Windows (ngspice.dll, in ngspice-27_dll_64.zip) directly from there. For the Linux version you'll have to compile it yourself, as current distributions are usually outdated. Just download the source, uncompress it, and run:
 
 ```bash
 ./configure --with-ngshared
