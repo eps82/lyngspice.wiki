@@ -148,7 +148,7 @@ for n in range(N):
   ng.add_external_source('va%d' % n, generate_bit_generator(N, n, 100e3, 1.0))
   
 netlist += [
-    '.tran 10n 50u',
+    '.tran 10n 20u',
     '.end'
     ]
 ```
@@ -175,9 +175,9 @@ va3 a3 0 dc 0 external
 
 The transient simulation then calculates a few periods and we use matplotlib to plot the output of the DAC (a quantized cosine waveform) and its input (its control bits):
 
-![](https://i.imgur.com/hcYIu9l.png)
+![](https://i.imgur.com/vtNMAPy.png)
 
-![](https://i.imgur.com/PVBd1kj.png)
+![](https://i.imgur.com/zwUOr0D.png)
 
 # Monte Carlo AC analysis
 
