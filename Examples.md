@@ -169,7 +169,7 @@ va2 a2 0 dc 0 external
 r3_0 4 3 50.000000
 r3_1 a3 4 100.000000
 va3 a3 0 dc 0 external
-.tran 10n 50u
+.tran 10n 20u
 .end
 ```
 
