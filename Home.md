@@ -7,6 +7,8 @@
 4. [Using lyngspice](#using-lyngspice)
 5. [Examples](#examples)
 
+![](https://i.imgur.com/th1Fi1G.png)
+
 ## What is Ngspice? And lyngspice?
 
 [In the words of its authors](http://ngspice.sourceforge.net/presentation.html), <i>Ngspice is a mixed-level/mixed-signal circuit simulator. Its code is based on three open source software packages: Spice3f5, Cider1b1 and Xspice. It is the open source successor of these venerable packages.</i> In general terms, Ngspice takes a text file with the definition of an electric circuit and one or more types of analysis and it simulates its behaviour generating the solution for each analysis. Ngspice also includes some basic graphic functionality to present the data, or it can just save the results to read them from another program.
