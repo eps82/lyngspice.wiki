@@ -89,7 +89,7 @@ netlist = [
   'v1 1 0 1',
   'r1 1 0 100',
   '.op',
-  .'end'
+  '.end'
 ]
 data,_ = ng.run(netlist) # 'units' is really optional
 ```
