@@ -33,13 +33,13 @@ So what you have here is a very simple library to launch your netlists and get a
 No installation is needed for lyngspice itself. Add [lyngspice.py](https://github.com/eps82/lyngspice/blob/master/lyngspice/lyngspice.py) to your project locally or place it somewhere in your Python path. That's all.
 
 There are two main dependencies, with an optional third:
-* ngspice shared library (latest version 27 tested)
+* ngspice shared library (latest version 28 tested; should work at least from 27 on)
 * numpy
 * matplotlib (optional for the examples)
 
 ### ngspice shared library
 
-ngspice can be obtained [here](https://sourceforge.net/projects/ngspice/files/ng-spice-rework/27/). You can get the shared library for Windows (ngspice.dll, in ngspice-27_dll_64.zip) directly from there. For the Linux version you'll have to compile it yourself, as current distributions are usually outdated. Just download the source, uncompress it, and run:
+ngspice can be obtained [here](https://sourceforge.net/projects/ngspice/files/ng-spice-rework/28/). You can get the shared library for Windows (ngspice.dll, in ngspice-28_dll_64.zip) directly from there. For the Linux version you'll have to compile it yourself, as current distributions are usually outdated. Just download the source, uncompress it, and run:
 
 ```bash
 ./configure --with-ngshared
