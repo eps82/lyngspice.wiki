@@ -119,7 +119,18 @@ Raw ngspice commands can be sent with ng.command(), and when instantiating NgSpi
 
 You can still call the low level functions from the DLL using ctypes, with the DLL handle in ng._shared
 
-In addition, there are some methods to send raw commands with ng.command(), run it in the background as a separate thread with bg_run(), assign a background callback function with set_thread_callback() or get the data after a background with get_data().
+In addition, there are some methods to send raw commands with ng.command(), run it in the background as a separate thread with bg_run(), assign a background callback function with set_thread_callback() or get the data after a background with get_data(). For example, with:
+
+```python
+def cooking(is_running, lib_id):
+  print("Ding!", is_running)
+  return 0
+
+ng.set_thread_callback(cooking)
+ng.bg_run(netlist)
+```
+
+the function "cooking" would be called once by ngspice when the simulation starts, passing is_running=False, and then when it finishes it will call it again with is_running=True. For a timeout you can either ask ngspice directly if it's done or not or simply check a flag set by your "cooking" function.
 
 ## Examples
 
