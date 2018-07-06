@@ -22,7 +22,7 @@ Yes, there are certainly plenty of them already. However I ended up writing my o
 * Full access to raw simulation data (don't wrap my data if you're not gonna wrap <i>all</i> of it!)
 * Up-to-date (latest ngspice isn't fully backwards compatible, and many Linux distributions keep old versions)
 * Easy interface from Python, including external sources (not just a ctypes wrapper)
-* DLL reload function to prevent memory leaks (ngspice is great, but it does leak...)
+* DLL reload function to prevent memory leaks (ngspice is great, but it's been known to leak)
 
 If you're interested in simulating circuits <i>from Python</i>, you probably already have a good reason to do so: you have a reasonable idea of how ngspice works, and you want to automate certain tasks. After all, if you were just looking for netlist generation you wouldn't necessarily be here; you don't need anything special to write circuits programmatically (it's just text), and if you just wanted simpler ways of entering components, functions wouldn't help that much (you should be looking for a schematic editor).
 
