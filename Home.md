@@ -49,7 +49,7 @@ sudo make install
 
 The default installation for Linux will do. For Windows, by default it will look for the DLL in C:\Program Files\Spice\bin_dll\ or C:\Program Files\Spice64\bin_dll\. If you don't want to leave it there, just edit the _LIB_PATHS variable inside [lyngspice.py](https://github.com/eps82/lyngspice/blob/master/lyngspice/lyngspice.py)
 
-FreeBSD should work too, but for some reason I get core dumps. I'll update this when/if I find out why.
+FreeBSD should work too, but for some reason I (still) get core dumps. I solved some compilation errors from version 28 but at the moment the default build fails and I have found no workaround.
 
 ### numpy
 
