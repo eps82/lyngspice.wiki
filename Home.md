@@ -1,4 +1,4 @@
-# lyngspice - Another Python3 wrapper for Ngspice
+# lyngspice - Another Python wrapper for Ngspice
 
 ## Contents
 1. [What is Ngspice? And lyngspice?](#what-is-ngspice-and-lyngspice)
@@ -25,6 +25,8 @@ Yes, there are certainly plenty of them already. However I ended up writing my o
 * DLL reload function to prevent memory leaks (ngspice is great, but it's been known to leak)
 
 If you're interested in simulating circuits <i>from Python</i>, you probably already have a good reason to do so: you have a reasonable idea of how ngspice works, and you want to automate certain tasks. After all, if you were just looking for netlist generation you wouldn't necessarily be here; you don't need anything special to write circuits programmatically (it's just text), and if you just wanted simpler ways of entering components, functions wouldn't help that much (you should be looking for a schematic editor).
+
+It should work both on Python2 and Python3, although Python3 is highly recommended.
 
 So what you have here is a very simple library to launch your netlists and get all your data, no middle man involved. Quick and easy.
 
