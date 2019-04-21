@@ -158,6 +158,8 @@ ng.bg_run(netlist)
 
 the function "cooking" would be called once by ngspice when the simulation starts, passing is_running=False, and then when it finishes it will call it again with is_running=True. For a timeout you can either ask ngspice directly if it's done or not or simply check a flag set by your "cooking" function.
 
+When using models or netlists from commercial providers beware of differences with other Spice versions such as LTSpice which by default may not work on the ngspice shared library. Check out these [installation tips](https://github.com/eps82/lyngspice/wiki/LTspice-compatibility) for more details.
+
 ## Examples
 
 For now I've included three examples, two of which require matplotlib to run:
