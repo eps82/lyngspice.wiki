@@ -33,13 +33,19 @@ So what you have here is a very simple library to launch your netlists and get a
 No installation is needed for lyngspice itself. Add [lyngspice.py](https://github.com/eps82/lyngspice/blob/master/lyngspice/lyngspice.py) to your project locally or place it somewhere in your Python path. That's all.
 
 There are two main dependencies, with an optional third:
-* ngspice shared library (latest version 28 tested; should work at least from 27 on)
+* ngspice shared library (latest version 30 tested; should work at least from 27 on)
 * numpy
 * matplotlib (optional for the examples)
 
 ### ngspice shared library
 
-ngspice can be obtained [here](https://sourceforge.net/projects/ngspice/files/ng-spice-rework/28/). You can get the shared library for Windows (ngspice.dll, in ngspice-28_dll_64.zip) directly from there. For the Linux version you'll have to compile it yourself, as current distributions are usually outdated. Just download the source, uncompress it, and run:
+#### Windows
+
+ngspice can be obtained [here](https://sourceforge.net/projects/ngspice/files/ng-spice-rework/). You can get the shared library for Windows (ngspice.dll, in ngspice-xx_dll_64.zip) directly from there. By default lyngspice will look for the DLL in C:\Program Files\Spice\bin_dll\ or C:\Program Files\Spice64\bin_dll\. If you don't want to leave it there, just edit the _LIB_PATHS variable inside [lyngspice.py](https://github.com/eps82/lyngspice/blob/master/lyngspice/lyngspice.py)
+
+#### Linux
+
+For the Linux version you'll have to compile it yourself, as current distributions are usually outdated. Just download the source, uncompress it, and run:
 
 ```bash
 ./configure --with-ngshared
@@ -47,9 +53,29 @@ make
 sudo make install
 ```
 
-The default installation for Linux will do. For Windows, by default it will look for the DLL in C:\Program Files\Spice\bin_dll\ or C:\Program Files\Spice64\bin_dll\. If you don't want to leave it there, just edit the _LIB_PATHS variable inside [lyngspice.py](https://github.com/eps82/lyngspice/blob/master/lyngspice/lyngspice.py)
+You may want to compile it with some extras which are disabled by default (but included in the Windows DLL).
 
-FreeBSD should work too, but for some reason I (still) get core dumps. I solved some compilation errors from version 28 but at the moment the default build fails and I have found no workaround.
+```bash
+./configure --with-ngshared --enable-xspice --enable-cider --enable-openmp
+```
+
+Xspice allows behavioral analog and event driven modeling. Cider is a mixed-mode simulator. OpenMP is a multi-threading option. You can check these options are enabled in your compiled library by running:
+
+```python
+from lyngspice import NgSpice
+ng = NgSpice()
+print(ng.version())
+```
+
+You should get something like
+
+```
+{'ngspice': '30', 'CIDER': '1.b1', 'XSPICE': True, 'OpenMP': True}
+```
+
+#### FreeBSD
+
+FreeBSD should work too, but for some reason I (still) get core dumps. I solved some compilation errors from version 28 but last time I tried the default build was still failing and I found no workaround.
 
 ### numpy
 
