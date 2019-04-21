@@ -1,4 +1,4 @@
-For the most part you should be able to run LTSpice netlists (often provided for commercial components) on ngspice; this is the case for lyngspice as well, but since it is using the shared library and not the entire simulator installation there's some extra digging required.
+For the most part you should be able to run LTspice netlists (often provided for commercial components) on ngspice; this is the case for lyngspice as well, but since it is using the shared library and not the entire simulator installation there's some extra digging required.
 
 You should first create a file called "spinit" and place it in the same path as your script. This text file should contain the following:
 
@@ -13,7 +13,7 @@ codemodel ./table.cm
 
 These files should be found in the ngspice installation directory, typically Program Files/Spice64/lib/ngspice on Windows or /usr/local/lib/ngspice/Spice/lib/ngspice on Linux. You can either copy those cm files to your working directory or just write the full path instead of ./
 
-LTSpice adds .lib entries when using special components such as diodes or transistors, which include the required models; if the netlist is run it will silently try to use its own models if it can't find the custom ones. Make sure the proper models are instantiated in the netlist.
+LTspice adds .lib entries when using special components such as diodes or transistors, which include the required models; if the netlist is run it will silently try to use its own models if it can't find the custom ones. Make sure the proper models are instantiated in the netlist.
 
 Some manufacturers use functions and definitions in their models that do not exist in ngspice. A way to solve this is to define them explicitly:
 
