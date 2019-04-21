@@ -33,4 +33,4 @@ Some manufacturers use functions and definitions in their models that do not exi
 + (2*(0.5-ABS((int(a))-2*int(a/2))))*max(exp(ln(uramp(-1*x))*a),0) )}
 ```
 
-Shout-out to (David Rojas)[https://github.com/davidrojas] for these helpful tips.
+Shout-out to [David Rojas](https://github.com/davidrojas) for these helpful tips.
