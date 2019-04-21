@@ -15,7 +15,7 @@ These files should be found in the ngspice installation directory, typically Pro
 
 LTspice adds .lib entries when using special components such as diodes or transistors, which include the required models; if the netlist is run it will silently try to use its own models if it can't find the custom ones. Make sure the proper models are instantiated in the netlist.
 
-Some manufacturers use functions and definitions in their models that do not exist in ngspice. A way to solve this is to define them explicitly:
+Some manufacturers use functions and definitions in their models that do not exist in ngspice. A way to solve this is to define them explicitly at the beginning of your netlist:
 
 ```
 .param pi = 3.141593
