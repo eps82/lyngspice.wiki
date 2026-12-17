@@ -7,8 +7,6 @@
 4. [Using lyngspice](#using-lyngspice)
 5. [Examples](#examples)
 
-![](https://i.imgur.com/th1Fi1G.png)
-
 ## What is Ngspice? And lyngspice?
 
 [In the words of its authors](http://ngspice.sourceforge.net/presentation.html), <i>Ngspice is a mixed-level/mixed-signal circuit simulator. Its code is based on three open source software packages: Spice3f5, Cider1b1 and Xspice. It is the open source successor of these venerable packages.</i> In general terms, Ngspice takes a text file with the definition of an electric circuit and one or more types of analysis and it simulates its behaviour generating the solution for each analysis. Ngspice also includes some basic graphic functionality to present the data, or it can just save the results to read them from another program.
@@ -26,78 +24,30 @@ Yes, there are certainly plenty of them already. However I ended up writing my o
 
 If you're interested in simulating circuits <i>from Python</i>, you probably already have a good reason to do so: you have a reasonable idea of how ngspice works, and you want to automate certain tasks. After all, if you were just looking for netlist generation you wouldn't necessarily be here; you don't need anything special to write circuits programmatically (it's just text), and if you just wanted simpler ways of entering components, functions wouldn't help that much (you should be looking for a schematic editor).
 
-It should work both on Python2 and Python3, although Python3 is highly recommended.
-
 So what you have here is a very simple library to launch your netlists and get all your data, no middle man involved. Quick and easy.
 
 ## Installation instructions
 
-No installation is needed for lyngspice itself. Add [lyngspice.py](https://github.com/eps82/lyngspice/blob/master/lyngspice/lyngspice.py) to your project locally or place it somewhere in your Python path. That's all.
+Check the [README](https://github.com/eps82/lyngspice/blob/master/README.md) for detailed instructions!
+
+In principle no instalation is _needed_ for lyngspice itself. Add [lyngspice.py](https://github.com/eps82/lyngspice/blob/master/lyngspice/lyngspice.py) to your project locally or place it somewhere in your Python path and if ngspice is built as a shared library and available somewhere, it should work.
 
 There are two main dependencies, with an optional third:
-* ngspice shared library (latest version 30 tested; should work at least from 27 on)
+* ngspice shared library
 * numpy
 * matplotlib (optional for the examples)
 
-### ngspice shared library
+ngspice can be compiled as a shared library (a Windows DLL or a Linux .so). If you installed ngspice and is placed in some of the spots defined in the variable _LIB_PATHS it should be good. You can also compile ngspice following the README instructions, in which case you're good to go too.
 
-#### Windows
+If you're using Python to simulate circuits you probably like tinkering, so my recommendation is you build ngspice from the repository. This way you can easily keep it updated and experiment yourself.
 
-ngspice can be obtained [here](https://sourceforge.net/projects/ngspice/files/ng-spice-rework/). You can get the shared library for Windows (ngspice.dll, in ngspice-xx_dll_64.zip) directly from there. By default lyngspice will look for the DLL in C:\Program Files\Spice\bin_dll\ or C:\Program Files\Spice64\bin_dll\. If you don't want to leave it there, just edit the _LIB_PATHS variable inside [lyngspice.py](https://github.com/eps82/lyngspice/blob/master/lyngspice/lyngspice.py)
-
-#### Linux
-
-For the Linux version you'll have to compile it yourself, as current distributions are usually outdated. Just download the source, uncompress it, and run:
-
-```bash
-./configure --with-ngshared
-make
-sudo make install
-```
-
-You may want to compile it with some extras which are disabled by default (but included in the Windows DLL).
-
-```bash
-./configure --with-ngshared --enable-xspice --enable-cider --enable-openmp
-```
-
-Xspice allows behavioral analog and event driven modeling. Cider is a mixed-mode simulator. OpenMP is a multi-threading option. You can check these options are enabled in your compiled library by running:
-
-```python
-from lyngspice import NgSpice
-ng = NgSpice()
-print(ng.version())
-```
-
-You should get something like
+For numpy and matplotlib you use use pip:
 
 ```
-{'ngspice': '30', 'CIDER': '1.b1', 'XSPICE': True, 'OpenMP': True}
+pip install numpy matplotlib
 ```
 
-#### FreeBSD
-
-FreeBSD should work too, but for some reason I (still) get core dumps. I solved some compilation errors from version 28 but last time I tried the default build was still failing and I found no workaround.
-
-### numpy
-
-Numpy comes with most popular Python distributions for Windows (Winpython, Anaconda...), but you may not have it. Find how to install Python packages [here](https://packaging.python.org/tutorials/installing-packages/). Personally I use pip:
-
-```
-pip install numpy
-```
-
-Numpy is merely used to return ngspice's data as arrays. I could include a fix to use lists instead, but you should really install numpy, because it's an incredibly useful package.
-
-### matplotlib
-
-Same as above, another package for Python. 
-
-```
-pip install matplotlib
-```
-
-It is only used for the examples, but once again, I encourage you to install it if you intend to do any half-serious analysis of data from Python. If you're only interested in writing the output as a CSV file for Excel or something like that, then you'd probably be fine (or beyond redemption, perhaps).
+matplotlib is only used for the examples, but you should _really_ install it anyway.
 
 ## Using lyngspice
 
